@@ -1,37 +1,22 @@
 import React from 'react'
 
 function TextControls({
-  topText,
-  bottomText,
   textSize,
-  onTopTextChange,
-  onBottomTextChange,
+  textColor,
+  onAddText,
   onTextSizeChange,
+  onTextColorChange,
+  hasSelectedText,
 }) {
   return (
     <div className="text-controls">
-      <div className="text-input-group">
-        <label htmlFor="top-text">Top Text</label>
-        <input
-          id="top-text"
-          type="text"
-          value={topText}
-          onChange={(e) => onTopTextChange(e.target.value)}
-          placeholder="Enter top text..."
-        />
-      </div>
-      <div className="text-input-group">
-        <label htmlFor="bottom-text">Bottom Text</label>
-        <input
-          id="bottom-text"
-          type="text"
-          value={bottomText}
-          onChange={(e) => onBottomTextChange(e.target.value)}
-          placeholder="Enter bottom text..."
-        />
-      </div>
+      <button type="button" className="add-text-btn" onClick={onAddText}>
+        + Add Text
+      </button>
       <div className="size-control">
-        <label htmlFor="text-size">Text Size: <span className="size-value">{textSize}px</span></label>
+        <label htmlFor="text-size">
+          Size: <span className="size-value">{textSize}px</span>
+        </label>
         <input
           id="text-size"
           type="range"
@@ -40,7 +25,22 @@ function TextControls({
           value={textSize}
           onChange={(e) => onTextSizeChange(Number(e.target.value))}
           className="size-slider"
+          disabled={!hasSelectedText}
         />
+      </div>
+      <div className="color-control">
+        <label htmlFor="text-color">Color</label>
+        <div className="color-picker-wrapper">
+          <input
+            id="text-color"
+            type="color"
+            value={textColor}
+            onChange={(e) => onTextColorChange(e.target.value)}
+            className="color-picker"
+            disabled={!hasSelectedText}
+          />
+          <span className="color-value">{textColor}</span>
+        </div>
       </div>
     </div>
   )
