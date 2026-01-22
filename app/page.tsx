@@ -5,9 +5,6 @@ import MemeGenerator from '@/components/MemeGenerator'
 import AuthBar from '@/components/AuthBar'
 import MemeFeed from '@/components/MemeFeed'
 
-// Force dynamic rendering to avoid build-time database initialization
-export const dynamic = 'force-dynamic'
-
 type TabId = 'create' | 'feed'
 
 export default function HomePage() {
